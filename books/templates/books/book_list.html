@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>لیست کتاب‌ها</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f6f9;
+      color: #1e293b;
+      padding: 24px;
+    }
+    header {
+      max-width: 1000px;
+      margin: 0 auto 20px;
+    }
+    h1 { margin: 0; font-size: 22px; }
+    .sub { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .title { font-size: 16px; font-weight: bold; color: #111827; }
+    .meta { font-size: 13px; color: #374151; display: flex; flex-direction: column; gap: 4px; }
+    .meta strong { color: #111827; }
+    .cats { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .chip {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .desc { font-size: 13px; color: #374151; margin-top: 6px; line-height: 1.4; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-size: 13px; }
+    .price { color: #059669; font-weight: 600; }
+    .type { color: #6b7280; }
+    .empty { text-align: center; color: #64748b; padding: 30px; background: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>لیست کتاب‌ها</h1>
+    <div class="sub">تمامی کتاب‌های موجود</div>
+  </header>
+
+  <main class="container">
+    {% if books.exists %}
+    <div class="grid">
+      {% for book in books %}
+      <article class="card">
+        <div class="title">{{ book.title }}</div>
+        <div class="meta">
+          <div><strong>نویسنده:</strong> {{ book.author.name }}</div>
+          <div><strong>ناشر:</strong> {{ book.publisher.name }}</div>
+        </div>
+        <div class="cats">
+          {% for cat in book.category.all %}
+            <span class="chip">{{ cat.name }}</span>
+          {% empty %}
+            <span class="chip">بدون دسته</span>
+          {% endfor %}
+        </div>
+        <div class="desc">{{ book.description|truncatechars:100 }}</div>
+        <div class="row">
+          <div class="price">{{ book.price }} تومان</div>
+          <div class="type">{% if book.is_audiobook %}صوتی{% else %}متنی{% endif %}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">کتابی در لیست نیست.</div>
+    {% endif %}
+  </main>
+</body>
+</html>

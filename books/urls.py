@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import PublisherViewSet, AuthorViewSet, CategoryViewSet, BookViewSet
+from .views import PublisherViewSet, AuthorViewSet, CategoryViewSet, BookViewSet, book_list_html
 
 urlpatterns = [
     
@@ -11,4 +11,5 @@ urlpatterns = [
     path('categories/<int:pk>/', CategoryViewSet.as_view({'get': 'retrieve', 'put': 'update', 'delete': 'destroy'})),
     path('books/', BookViewSet.as_view({'get': 'list', 'post': 'create'})),
     path('books/<int:pk>/', BookViewSet.as_view({'get': 'retrieve', 'put': 'update', 'delete': 'destroy'})),
+     path('books-html/', book_list_html, name='book-list-html'),
 ]
